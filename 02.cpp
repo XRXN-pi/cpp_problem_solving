@@ -1,28 +1,25 @@
 #include <iostream>
-#include <string>
-#include <iomanip>
 
 using namespace std;
 
 int main() {
-    int n,u,v,a;
-    cin >> n >> u >> v >> a;
+    char a;
+    cin >> a; 
+    int b = int(a);
 
-    int arr[a];
-
-    for (int i=0 ; i <a ; i++){
-        cin >> arr[i];
-        float gan,mid1,mid2;
-        gan = 
-
-
-        
+    if ((b>=65 && b<=90) || (b>=97 && b<=122)){
+        cout << "it is alphabet";
+    }
+    else if (b>=48 && b<=57){
+        cout << "it is numn";
+    }
+    else {
+        cout << "it is  special char";
     }
 
-    
-    
+    return 0;
 
-    
+
 
 
 }
