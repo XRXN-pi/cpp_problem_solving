@@ -15,6 +15,6 @@ int main(){
 
     int avg = sum/n;
 
-    for
+
 
 }
