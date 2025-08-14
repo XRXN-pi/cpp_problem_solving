@@ -29,7 +29,7 @@ int main(){
         }
         cout << a;
     }
-    else cout << "no parentheses";
+    else cout << a;
 
 
 
