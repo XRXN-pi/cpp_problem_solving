@@ -22,8 +22,21 @@ int main(){
     int res = -1;
     int c = 0;
     while((res = s.find(w,res+1)) != string::npos){
-        if(s[res]=='\"' || s[res]==' ') c++;
-        else if((res = s.find(w,0)) != string::npos) c++;
+        bool left_ok = (res == 0 || 
+            s[res - 1] == ' ' ||
+            s[res - 1] == '\"' || 
+            s[res - 1] == '\'' ||
+            s[res - 1] == '(' ||
+            s[res - 1] == '.');
+        
+        bool right_ok = (s[res+w.size()] == ' ' || 
+            s[res+w.size()] == '\''||
+            s[res+w.size()] == '\"' ||
+            res+w.size() == s.size() ||
+            s[res+w.size()] == '.' ||
+            s[res+w.size()] == ')');
+
+        if(left_ok && right_ok) c++;
     }
 
     cout << c;
@@ -31,6 +44,4 @@ int main(){
     return 0;
 
     
-
-
 }
