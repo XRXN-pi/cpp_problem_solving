@@ -9,19 +9,22 @@ int main(){
 
     cin >> t >> k;
 
-    int n=0,last;
+    int n=1;
 
-    for(int i=1 ; i<=t.size() ; i++){
-        if(t[i]==t[i-1]){
+    for(int i=1 ; i<t.size() ; i++){
+        if(t[i]==t[i-1]) {
             n++;
-            last = i;
-        }else {
-            if(n>=k){
-                for(int j=0 ; j<=n ; j++) t.erase(last-j,1);
-            }else cout << t[i-1];
-            n=0;
+            if(i==t.size()-1 && n>=k) t.erase(i-n+1,n);
+        }
+        else{
+            if(n>=k) {
+            t.erase(i-n,n);
+            i = i-n;
+            }
+            n=1;
         }
     }
+
 
     cout << t;
 
