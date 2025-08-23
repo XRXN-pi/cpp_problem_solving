@@ -11,7 +11,7 @@ int main(){
 
     for(int i=0 ; i<a.size() ; i++){
         if(isdigit(a[i]) && 
-        order.find(a[i])==string::npos) cout << a[i] << ",";
+        order.find(a[i])==string::npos) co;
     }
 
 }
