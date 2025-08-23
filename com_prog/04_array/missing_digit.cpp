@@ -5,21 +5,23 @@
 using namespace std;
 
 int main(){
-    string a;
-    cin >> a;
+    string s;
+    cin >> s;
 
     int found[10];
+
     for(int i=0 ; i<10 ; i++){
         found[i] = 0;
     }
 
-    for(int i=0 ; i<a.size() ; i++){
-        if(isdigit(a[i])){
-            int d = a[i]-'0';
+    for(int i=0 ; i<s.size() ; i++){
+        if(isdigit(s[i])){
+            int d = s[i]-'0';
             found[d] = 1;
         }
     }
 
+    //output
     bool missing = false;
     for(int d=0 ; d<10 ; d++){
         if(found[d]==0){
@@ -30,8 +32,4 @@ int main(){
     }
 
     if(!missing) cout << "None";
-
-    return 0;
-
-
 }
