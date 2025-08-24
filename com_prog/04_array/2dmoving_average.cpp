@@ -16,34 +16,26 @@ int main(){
     }
 
     //movingaverage?
-    double sum = 0;
-    int Cpointer = 0;
-    int Rpointer = 0;
-    double ans[r-2][c-2];
+    double ans = 0;
 
-    for(int p=0 ; p<r-2 ; p++)
+    for(int i=0 ; i<r-2 ; i++)
     {
-        for(int nus=0 ;nus<c-2 ; nus++)
+        for(int j=0 ; j<c-2 ; j++)
         {
-            for(int i=Rpointer ; i<i+3 ; i++)
-            {//row
-                for(int j=Cpointer ; j<j+3 ; j++)
-                {//column
-                    sum += a[i][j];
-                } 
+            for(int x=i ; x<x+3 ; x++)
+            {
+                for(int y=j ; j<j+3 ;j++)
+                {
+                    ans += a[x][y];
+                }
             }
-            //ans[Rpointer][Cpointer] = sum/9;
-            cout << round((sum/9)*100)/100.0;
-            Cpointer++;
-            sum = 0;
-            if(Cpointer==c-2) {
-                Cpointer = 0;//re Cpointer
-                cout << endl;
-            }
-            else cout << " ";
+            ans /= 9.0;
+            cout << round(ans*100)/100.0;
+            
+            if(j != c-3) cout << " ";
         }
-        Rpointer++;
-        if(Rpointer==r-2) Rpointer = 0;//re Rpointer
+        cout << endl;
     }
+    return 0;
 
 }
