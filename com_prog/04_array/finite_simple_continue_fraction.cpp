@@ -13,16 +13,13 @@ int main(){
         cin >> a[i];
     }
 
-    cout << setprecision(10) << a[0]; << endl;
-
-    double c;
-    for(int i=1 ; i<n ; i++){
-        c = a[i];
-        a[i] = a[0];
-        for(int j=0 ; j<i ; j++){
-            a[i] += 
+    for(int i=0 ; i<n ; i++){
+        double c = a[i];
+        for(int j=i ; j>0 ; j--)
+        {
+            c = a[j-1]+1.0/c;
         }
-        cout << setprecision(10) << ar[i]
+        cout << setprecision(10) << c << endl;
     }
 
 }

@@ -16,15 +16,15 @@ int main(){
     }
 
     //movingaverage?
-    double ans = 0;
 
     for(int i=0 ; i<r-2 ; i++)
     {
         for(int j=0 ; j<c-2 ; j++)
         {
-            for(int x=i ; x<x+3 ; x++)
+            double ans = 0;
+            for(int x=i ; x<i+3 ; x++)
             {
-                for(int y=j ; j<j+3 ;j++)
+                for(int y=j ; y<j+3 ;y++)
                 {
                     ans += a[x][y];
                 }
