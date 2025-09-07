@@ -15,8 +15,10 @@ int main(){
         cin >> a[i];
     }
 
+    cin.ignore();
+
     string t;
-    cin >> t;
+    getline(cin,t);
     string temp[n];
 
     for(int i=0 ; i<t.size() ; i++){
