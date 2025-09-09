@@ -14,7 +14,18 @@ int main(){
         }
     }
 
-    
+    for(int i=1 ; i<n ; i++){
+        //finding area
+        float area;
+        for(int j=0 ; j<4 ; j+=2){
+            int tmp_x,tmp_y;
+            if(ar[i-1][j]<ar[i][j] && ar[i-1][j+1]<ar[i][j+1]){
+                area = sqrt()
+            }
+
+        }
+
+    }
 
 
 
