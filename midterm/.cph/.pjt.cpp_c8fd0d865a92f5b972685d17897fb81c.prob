@@ -1,0 +1,1 @@
+{"name":"Local: pjt","url":"d:\\A_Proj\\midterm\\pjt.cpp","tests":[{"id":1757268453075,"input":"10 0 10","output":"500 100"},{"id":1757268460030,"input":"10.0 45.0 10.0","output":"431.8 70.7"}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"d:\\A_Proj\\midterm\\pjt.cpp","group":"local","local":true}

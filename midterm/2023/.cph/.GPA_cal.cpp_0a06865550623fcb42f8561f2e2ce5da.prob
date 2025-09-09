@@ -1,0 +1,1 @@
+{"name":"Local: GPA_cal","url":"d:\\A_Proj\\midterm\\2023\\GPA_cal.cpp","tests":[{"id":1757269743330,"input":"3\nC 4\nA 1\nB+ 3","output":"2.81"},{"id":1757269749192,"input":"3\nA 1\nA 2\nA 3","output":"4"}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"d:\\A_Proj\\midterm\\2023\\GPA_cal.cpp","group":"local","local":true}
