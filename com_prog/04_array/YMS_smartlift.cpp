@@ -35,11 +35,14 @@ int main(){
                         sum += (lift[i][2]-start) + (stop-start);
                     sum += stop - min(stop,lift[i][2]);
                 }
-                //lift is stopping SME OR OPPO
+                //lift is stopping
                 else{
-                    sum += abs(lift[i][2]-start)+ abs(stop - start);
+                    if(lift[i][2] > start) sum += lift[i][2] - start;
+                    else if(lift[i][2] < start) sum += start - lift[i][2];
+                    sum += stop-start;
                 }
             }
+
 
             //check min
             if(sum<min_sum){
