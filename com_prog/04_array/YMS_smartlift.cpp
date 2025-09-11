@@ -15,19 +15,19 @@ int main(){
         int min_sum=1e9,ans;
         for(int i=0 ; i<n ; i++){
             int sum=0;
-            bool dontmove=false;
 
+            bool dontmove=false;
             if(lift[i][1]==lift[i][2]) dontmove=true; //checking if lift is moving?
 
             //we going up
             if(stop > start){
-                //lift going down
+                //lift going down OPPO
                 if(lift[i][1] > lift[i][2])
                 {
-                    if(lift[i][2] < start) sum += start - lift[i][2];
+                    sum += abs(lift[i][2]-start);
                     sum += stop - start;
                 }
-                //lift going up
+                //lift going up SAME
                 else if(lift[i][2] > lift[i][1])
                 {
                     //lift is higher than start
@@ -35,11 +35,9 @@ int main(){
                         sum += (lift[i][2]-start) + (stop-start);
                     sum += stop - min(stop,lift[i][2]);
                 }
-                //lift is stopping
+                //lift is stopping SME OR OPPO
                 else{
-                    if(lift[i][2] > start) sum += lift[i][2] - start;
-                    else if(lift[i][2] < start) sum += start - lift[i][2];
-                    sum += stop-start;
+                    sum += abs(lift[i][2]-start)+ abs(stop - start);
                 }
             }
 
@@ -48,10 +46,10 @@ int main(){
                 min_sum = sum;
                 ans = lift[i][0];
             }
-            sum = 0;
+
         }
 
-        cout << ">>" << " " << ans  << endl;
+        cout << ">> " <<  ans  << endl;
     }
 
 }
