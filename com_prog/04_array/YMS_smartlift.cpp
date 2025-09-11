@@ -37,8 +37,9 @@ int main(){
                 }
                 //lift is stopping
                 else{
-                    if(lift[i][2] > start) sum += start - lift[i][2];
-                    else if(lift[i][2] < start) sum += stop - 
+                    if(lift[i][2] > start) sum += lift[i][2] - start;
+                    else if(lift[i][2] < start) sum += start - lift[i][2];
+                    sum += stop-start;
                 }
             }
 
