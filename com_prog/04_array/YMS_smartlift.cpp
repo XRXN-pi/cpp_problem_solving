@@ -17,34 +17,29 @@ int main(){
             int sum=0;
             bool dontmove=false;
 
-            if(lift[i][1]==lift[i][2]) dontmove=true;
+            if(lift[i][1]==lift[i][2]) dontmove=true; //checking if lift is moving?
 
-            if(stop>start && lift[i][2]>lift[i][1]){//2up
-                if(lift[i][2] < start){
-                    sum += start-lift[i][2];
-                    sum += stop-start;
-                }else if(lift[i][2] > start && dontmove){
-                    sum += lift[i][2]-start;
-                }else{//same way
-                    sum += stop-lift[i][2];
+            //we going up
+            if(stop > start){
+                //lift going down
+                if(lift[i][1] > lift[i][2])
+                {
+                    if(lift[i][2] < start) sum += start - lift[i][2];
+                    sum += stop - start;
                 }
-
-            }else if(stop<start && lift[i][2]<lift[i][1]){//2down
-                if(lift[i][2] > start){
-                    sum += lift[i][2]-start;
-                    sum += start-stop;
-                }else if(lift[i][2] < start && dontmove){
-                    sum += start-lift[i][2];
-                }else{//sameway
-                    sum += lift[i][2]-stop;
+                //lift going up
+                else if(lift[i][2] > lift[i][1])
+                {
+                    //lift is higher than start
+                    if(lift[i][1] > start) 
+                        sum += (lift[i][2]-start) + (stop-start);
+                    sum += stop - min(stop,lift[i][2]);
                 }
-
-            }else{//up down
-                //lif long
-                if(lift[i][2]>start){
-                    
+                //lift is stopping
+                else{
+                    if(lift[i][2] > start) sum += start - lift[i][2];
+                    else if(lift[i][2] < start) sum += stop - 
                 }
-
             }
 
             //check min
