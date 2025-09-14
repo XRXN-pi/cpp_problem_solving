@@ -5,32 +5,59 @@ using namespace std;
 int main(){
     int n,k; cin>>n>>k;
 
-    int ar[n],ans[k];
+    int ar[n],ans[n]={0};
 
-    
     for(int i=0 ; i<n ; i++)
-        cin >> ar[n];
+        cin >> ar[i];
     
-    int ans_sum,sum1=0,sum2=0,start_idx1,start_idx2;
-    for(int i=0 ; i<n ; i++){
-       for(int j=i ; j<i+k ; j++){
-            if(j=i) start_idx1=j;
-            if(ar[i]<ar[j]) break;
-            sum1+=ar[i];
-       }
-       start_idx2 = start_idx1;
-       sum2 = sum1;
+    int max_sum=-1e9;
+    for(int i=0 ; i<n ;i++){
+        int sum_front=0,sum_back=0,sum;
+        int idx_front,idx_back,idx;
 
-       //riang ar kao ans
-       int count=0;
-       if(sum1>sum2){
-            for(int l=start_idx1 ; l<k+start_idx1 ; l++)
-                ans[count]=ar[l];
+        //from front
+        for(int j=i ; j<i+k ; j++){
+            if(j!=i && ar[j]>ar[j-1]){
+                sum_front = -1e9;
+                break;
+            }
+            sum_front += ar[j];
+            idx_front = j;
+        }
 
-       }
+        //from back
+        for(int j=n-1-i ; j>n-1-i && j>=0 ; j--){
+            if(j!=n-1-i && ar[j]>ar[j-1]){
+                sum_back = -1e9;
+                break;
+            }
+            sum_back += ar[j];
+            idx_back = j;
+        }
 
+        //choose between front and back
+        if(sum_front<sum_back){
+            sum = sum_back;
+            idx = idx_back;
+        }else{
+            sum = sum_front;
+            idx = idx_front;
+        }
+
+        if(sum > max_sum){
+            max_sum = sum;
+            for(int i=0 ; i<n ; i++)
+                ans[i] = 0;
+            int count=0;
+            for(int i=0 ; i<n ; i++){
+                ans[count] = ar[idx];
+                count++;
+            }
+        }
     }
 
-
+    cout << max_sum << endl;
+    for(int i=0 ; ans[i]!=0 ; i++)
+        cout << ans[i];
 
 }

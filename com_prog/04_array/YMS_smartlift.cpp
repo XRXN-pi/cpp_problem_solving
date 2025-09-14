@@ -59,6 +59,8 @@ int main(){
             if(sum<min_sum){
                 min_sum = sum;
                 ans = lift[i][0];
+            }else if(sum == min_sum && ans > lift[i][0]){
+                ans = lift[i][0];
             }
 
         }
