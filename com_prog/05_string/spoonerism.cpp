@@ -1,37 +1,63 @@
 #include<iostream>
 #include<string>
-#include<cmath>
+#include<cctype>
+
 using namespace std;
 
-int main(){
-    string s; getline(cin, s);
+bool ok(char c){
+    string str = "aeiouAEIOU";
+    return (str.find(c) != string::npos);
+}
 
-    int idx1, idx11;
-    for(int i=0 ; s[i]!=' ' ; i++){
-        if(s[i]=='a'||s[i]=='e'||s[i]=='i'||s[i]=='o'||s[i]=='u'){
-            idx1=i;
+int main(){
+    string s;
+    getline(cin,s);
+
+    string w1="",w2="";
+    int last_idx;
+
+    //finding word count from input
+    int word_count = 1;
+    for(int i=0 ; i<s.size() ; i++){
+        if(s[i]==' ') {
+            last_idx = i+1;
+            word_count++;
         }
-        if(s[i+1]==' ') {
-            idx11=i+1;
+    }
+
+    //storing w1 and w2
+    for(int i=0 ; i<s.size() ; i++){
+        if(ok(s[i])){
+            int j=i;
+            for(j ; s[j]!=' '; j++){
+                w1 += s[j];
+            }
+            s.erase(i,j-i);
+            last_idx -= j-i;
             break;
         }
     }
 
-    int idx2, idx22 = s.size() - 1;
-    for(int i=s.size()-1 ; s[i]!=' '; i--) {
-        if(s[i-1]=='a'||s[i-1]=='e'||s[i-1]=='i'||s[i-1]=='o'||s[i-1]=='u') idx2=i;
+    for(int i=last_idx ; i<s.size() ; i++){
+        if(ok(s[i])){
+            int j=i;
+            for(j ; j<s.size() ; j++){
+                w2 += s[j];
+            }
+            s.erase(i,j-i);
+            break;
+        }
     }
 
-    string tmp1 = s.substr(idx1, idx11 - idx1);
-    string tmp2 = s.substr(idx2, idx22 - idx2 + 1);
-
-    int dif = abs((int)tmp1.size() - (int)tmp2.size());
-
-    s.replace(idx1, idx11 - idx1, tmp2);
-    if(tmp1.size() > tmp2.size())
-        s.replace(idx2 - dif, idx22 - idx2 + 1, tmp1);
-    else
-        s.replace(idx2 + dif, idx22 - idx2 + 1, tmp1);
+    //tad tor
+    int count=1;
+    for(int i=0 ; i<s.size() ; i++){
+        if(count==1 && s[i+1]==' ') {
+            s.insert(i+1,w2);
+            break;
+        }
+    }
+    s += w1;
 
     cout << s;
 }
