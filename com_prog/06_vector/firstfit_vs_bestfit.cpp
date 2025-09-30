@@ -10,8 +10,8 @@ vector<vector<int>> first(vector<int> &v){
     for(int x : v){
         int used = 0;
         for(auto it=res.begin() ; it!=res.end() ; ++it){
-            used = accumulate(it->begin() , it->end() , x);
-            if(used <= 100){
+            used = accumulate(it->begin() , it->end() , 0);
+            if(used+x <= 100){
                 it->push_back(x);
                 break;
             }else if((used>100 && it==res.end()-1) || res.empty()) 

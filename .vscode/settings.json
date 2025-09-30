@@ -29,7 +29,10 @@
         "istream": "cpp",
         "functional": "cpp",
         "iosfwd": "cpp",
-        "cstddef": "cpp"
+        "cstddef": "cpp",
+        "numbers": "cpp",
+        "limits": "cpp",
+        "bitset": "cpp"
     },
     "C_Cpp.errorSquiggles": "disabled",
     "files.exclude": {
