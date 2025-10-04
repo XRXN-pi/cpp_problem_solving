@@ -2,90 +2,80 @@
 using namespace std;
 
 int main(){
-    string bingo; getline(cin, bingo);
-    string bgtable[5][5];
-    string bingoo = "BINGO";
-    bool found[5][5];
-    for(int i = 0; i < 5; ++i){
-        for(int j = 0; j < 5; ++j){
-            string s; cin >> s;
-            bgtable[i][j] = s;
-            if(s[0] != '*') found[i][j] = false;
-            else found[i][j] = true;
-        }
-    }
-    string s;
-    vector<string> caller;
-    int call = 0;
-    while(cin >> s){
-        caller.push_back(s);
-    }
-    int stop = 0;
-    for(int i = 0; i < caller.size(); ++i){
-        if(stop) break;
-        char col = caller[i][0]; string num = caller[i].substr(1);
-        //cout << col << bingoo.find(col) << " " << num << "\n";
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
 
-        for(int j = 0; j < 5; ++j){
-            if(num == bgtable[j][bingoo.find(col)]) found[j][bingoo.find(col)] = true;
-        }
-        //check vertical
-        for(int j = 0; j < 5; ++j){
-            if(found[0][j] and found[1][j] and found[2][j] and found[3][j] and found[4][j]) {call = i; stop = 1;}
-        }
-        //check horizantal
-        for(int j = 0; j < 5; ++j){
-            if(found[j][0] and found[j][1] and found[j][2] and found[j][3] and found[j][4]) {call = i; stop = 1;}
-        }
-        //check diagnol
-        if(found[0][0] and found[1][1] and found[2][2] and found[3][3] and found[4][4]) {call = i; stop = 1;}
-        if(found[0][4] and found[1][3] and found[2][2] and found[3][1] and found[4][0]) {call = i; stop = 1;}
+    int n,q;
+    if (!(cin >> n >> q)) return 0;
+
+    vector<int> store;
+    int yum;
+    while(n--){
+        if (!(cin >> yum)) break;
+        store.push_back(yum);
     }
-    cout << call+1 << "\n";
-    int flag = 0;
-    //print horizantal
-    for(int j = 0; j < 5; ++j){
-        if(found[j][0] and found[j][1] and found[j][2] and found[j][3] and found[j][4]){
-            if(flag == 1) cout << "\n";
-            for(int i = 0; i < 5; ++i){
-                if(bgtable[j][i][0] == '*') continue;
-                if(i != 4)cout << bingoo[i] << bgtable[j][i] <<", ";
-                else cout << bingoo[i] << bgtable[j][i];
+
+    int cmd1,cmd2;
+    while(q--){
+        if (!(cin >> cmd1)) break;
+        
+        if(cmd1==2 || cmd1==3){
+            // Commands 2 and 3 do not read cmd2
+            if(cmd1 == 2){ 
+                // Command 2: Remove from front
+                if(!store.empty()) store.erase(store.begin());
+            }else{ 
+                // Command 3: Remove from back
+                if(!store.empty()) store.pop_back();
             }
-            if(flag == 0) flag = 1;
-        }
-            
-    }
-    //print vertical
-    for(int j = 0; j < 5; ++j){
-        if(found[0][j] and found[1][j] and found[2][j] and found[3][j] and found[4][j]) {
-            if(flag == 1) cout << "\n";
-            for(int i = 0; i < 5; ++i){
-                if(bgtable[i][j][0] == '*') continue;
-                if(i != 4)cout << bingoo[j] << bgtable[i][j] <<", ";
-                else cout << bingoo[j] << bgtable[i][j];
+        }else{
+            // All other commands (1, 4, 5, 6) read cmd2
+            if (!(cin >> cmd2)) break;
+
+            if(cmd1 == 1) {
+                // Command 1: Insert at back
+                store.push_back(cmd2);
             }
-            if(flag == 0) flag = 1;
+            else if(cmd1 == 4) {
+                // Command 4: Add value to all elements
+                for(auto &e : store) e += cmd2;
+            }
+            else if(cmd1 == 5){
+                // Command 5: Remove elements less than cmd2
+                // Use the erase-remove idiom's equivalent for iterators
+                for(auto i = store.begin(); i != store.end(); ){
+                    if(*i < cmd2) 
+                        i = store.erase(i);
+                    else 
+                        ++i;
+                }
+            }
+            // CRITICAL FIX: Explicitly check for cmd1 == 6
+            else if(cmd1 == 6) { 
+                // Command 6: Sum the last cmd2 elements and insert sum at front
+                int cum = 0;
+                // Only iterate up to cmd2 times or until store is empty
+                for(int i = 0; i < cmd2 && !store.empty(); i++){
+                    cum += store.back();
+                    store.pop_back();
+                }
+                store.insert(store.begin(), cum);
+            }
+            // else { /* Unhandled command */ }
         }
     }
-    //print diagnol
-    if(found[0][0] and found[1][1] and found[2][2] and found[3][3] and found[4][4]) {
-        if(flag == 1) cout << "\n";
-        for(int i = 0; i < 5; ++i){
-            if(bgtable[i][i][0] == '*') continue;
-            if(i != 4)cout << bingoo[i] << bgtable[i][i] <<", ";
-            else cout << bingoo[i] << bgtable[i][i];
-        }
-        if(flag == 0) flag = 1;
-    }
-    if(found[0][4] and found[1][3] and found[2][2] and found[3][1] and found[4][0]) {
-        if(flag == 1) cout << "\n";
-        for(int i = 0; i < 5; ++i){
-            if(bgtable[4-i][i][0] == '*') continue;
-            if(i != 4)cout << bingoo[i] << bgtable[4-i][i] <<", ";
-            else cout << bingoo[i] << bgtable[4-i][i];
-        }
+
+    // Final output: size and total sum
+    long long total_sum = 0; // Use long long for the accumulator to prevent overflow
+    for (int val : store) {
+        total_sum += val;
     }
     
+    // Use the correct accumulate function for clarity and robustness
+    // The original code was correct using the third argument as the initial sum (0).
+    // total_sum = accumulate(store.begin() , store.end() , 0LL); 
+
+    cout << store.size() << " " << total_sum << endl;
+
     return 0;
 }

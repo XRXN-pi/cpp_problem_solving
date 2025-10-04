@@ -33,7 +33,8 @@
         "numbers": "cpp",
         "limits": "cpp",
         "bitset": "cpp",
-        "complex": "cpp"
+        "complex": "cpp",
+        "algorithm": "cpp"
     },
     "C_Cpp.errorSquiggles": "disabled",
     "files.exclude": {
