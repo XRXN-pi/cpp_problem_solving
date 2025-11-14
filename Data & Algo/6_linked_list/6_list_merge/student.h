@@ -9,13 +9,22 @@ void CP::list<T>::merge(CP::list<CP::list<T>> &ls) {
 
   for (auto it = ls.begin() ;it != ls.end(); ++it) {
     CP::list<T> &sub = *it;     // inner list<T>
-    node* first = sub.mHeader->next;
-    mHeader->prev->next = first;
-    first->prev = mHeader->prev;
-    ++it;
+    if(sub.mSize == 0) continue;
 
-    sub.mHeader->prev->next = mHeader;
-    mHeader->prev = sub.mHeader->prev;
+    node* first = sub.mHeader->next;
+    node* last = sub.mHeader->prev;
+    
+    //node* tail = mHeader->prev;
+    
+    first->prev = mHeader->prev;
+    mHeader->prev->next = first;
+
+    last->next = mHeader;
+    mHeader->prev = last;
+    
+    mSize += sub.mSize;
+    sub.mHeader->next = sub.mHeader->prev = sub.mHeader;
+    sub.mSize = 0;
   }
 
 }
