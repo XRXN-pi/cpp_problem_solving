@@ -1,0 +1,1 @@
+{"name":"Local: main","url":"d:\\A_study\\Data & Algo\\4_stack_queue\\4_queue_total_reverse\\student\\main.cpp","tests":[{"id":1762796391945,"input":"5\n10 20 30 40 50\n","output":"50 40 30 20 10\n"}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"d:\\A_study\\Data & Algo\\4_stack_queue\\4_queue_total_reverse\\student\\main.cpp","group":"local","local":true}

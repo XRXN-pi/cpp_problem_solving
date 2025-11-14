@@ -1,0 +1,1 @@
+{"name":"Local: main","url":"d:\\A_study\\Data & Algo\\5_Priority_Queue\\6_rank_in_heap\\main.cpp","tests":[{"id":1762958366650,"input":"5 5\n1 2 3 4 5\n0 1 2 3 4","output":"0\n1\n3\n4\n2"}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"d:\\A_study\\Data & Algo\\5_Priority_Queue\\6_rank_in_heap\\main.cpp","group":"local","local":true}
