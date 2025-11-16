@@ -5,6 +5,9 @@
 using namespace std;
 
 int main(){
+    std::ios_base::sync_with_stdio(false);
+    std::cin.tie(0);
+
     int n,m,k;
     cin >> n >> m >> k;
 
@@ -18,16 +21,11 @@ int main(){
     while(m--){
         cin >> goon;
 
-        int res = 0;
-        auto  itL = lower_bound(s.begin() , s.end() , goon-k) , itR = lower_bound(s.begin() , s.end() , goon+k);
+        int res;
+        auto  itL = lower_bound(s.begin() , s.end() , goon-k) , itR = upper_bound(s.begin() , s.end() , goon+k);
 
-        if(itR != s.end() && itL != s.end()) res++;
-
-        int count = 0;
-        while(itL != itR){
-            count++;
-            ++itL;
-        }
+        res = distance(itL , itR);
+            
         cout <<  res  << " ";
     }
 
