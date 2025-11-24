@@ -329,18 +329,36 @@ class map_bst
 
 }
 
+#include<cmath>
 //you can add other function as well BUT CANNOT MODIFY MAIN nor map_bst class
+void mine(CP::map_bst<int,int> &bst , int root , int step){
+  if(step == 0) return;
 
-void gen_best_bst(int n,CP::map_bst<int,int> &bst) {
+  bst[root - step] = 67;
+  bst[root + step] = 67;
+
+  mine(bst , root-step , step/2);
+  mine(bst , root+step , step/2);
+}
+
+void gen_best_bst(int h,CP::map_bst<int,int> &bst) {
   //write your code here
   //you can create additional function
   //but you cannot modify main or the map_bst class
 
   // this is the example code of adding 1..n to the bst in ascending order
-  for (int i = 1;i <= n;i++) {
-    bst[i] = 100;
-  }
+  // for (int i = 1;i <= n;i++) {
+  //   bst[i] = 100;
+  // }
+  int root = (h+1)/2;
+  // bst[start] = 67;
+  bst[root] = 67;
+  mine(bst , root , root/2);
 }
+
+
+
+
 
 int main() {
   int k;
